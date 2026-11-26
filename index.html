@@ -7,8 +7,8 @@
 <meta name="description" content="Kệ băng VHS gom các website hội hoạ do Tai Dinh tổng hợp: Impressionnisme và Japonisme, mỗi cuốn một website.">
 <meta name="theme-color" content="#E23A2D">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v4.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Art History">
@@ -70,6 +70,11 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .point.on{display:block;animation:nudge 1.1s cubic-bezier(.45,0,.55,1) infinite}
 .point.top{bottom:auto;top:calc(6px + env(safe-area-inset-top,0px));left:auto;right:18px;transform:rotate(180deg);animation:none}
 @keyframes nudge{50%{transform:translateY(8px)}}
+.upd{position:fixed;z-index:72;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100vw - 32px));background:var(--ink);color:var(--sheet);padding:14px 14px 14px 18px;display:flex;align-items:center;gap:12px;clip-path:inset(100% 0 0 0);visibility:hidden}
+.upd p{margin:0;flex:1;font:500 14px/1.35 var(--sans)}
+.upd-acts{display:flex;gap:6px;flex:none}
+.upd button{height:36px;padding:0 12px;border:1px solid rgba(243,240,234,.4);font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:inherit}
+.upd .go{background:var(--sheet);color:var(--ink);border-color:var(--sheet)}
 @media (prefers-reduced-motion:reduce){.point.on{animation:none}}
 .tip button{height:36px;padding:0 14px;border:1px solid var(--rule);font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;top:0;transition:transform .45s var(--ease)}
@@ -309,6 +314,7 @@ display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1)
   <div id="tipBody"></div>
   <div class="tip-acts"><button id="tipAct" hidden></button><button id="tipClose">Đóng</button></div>
 </div>
+<div class="upd" id="upd" role="status" aria-live="polite"><p id="updTx">Có bản mới của Art History.</p><div class="upd-acts"><button id="updLater">Để sau</button><button class="go" id="updGo">Tải lại</button></div></div>
 <div class="point" id="point" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 1v34M3 26l9 10 9-10" fill="none" stroke="#141414" stroke-width="2.2"/></svg></div>
 <div class="cur" id="cur"><div class="ring"></div><div class="dt"></div><div class="cl">XEM<br>開く</div></div>
 
@@ -639,7 +645,34 @@ if(onSite&&!standalone){
   addEventListener("appinstalled",()=>{inst.hidden=true;if(tipOn)showTip(false)});
   if(inApp&&(isIOS||isAndroid))setTimeout(()=>{if(!tipOn)guide()},1600);
 }
-if(onSite&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(_){}}
+/* updates: tell the reader when a new release is live; on iPhone, nudge to re-add when the icon changed */
+const ICON="4";
+const upd=$("upd");let updOn=false,updAct=null;
+function toast(on,txt,goTx,act){updOn=on;if(on){$("updTx").textContent=txt;$("updGo").textContent=goTx;updAct=act;upd.style.visibility="visible"}
+  const a=upd.animate([{clipPath:on?"inset(100% 0 0 0)":"inset(0 0 0 0)"},{clipPath:on?"inset(0 0 0 0)":"inset(100% 0 0 0)"}],{duration:RM?1:500,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});
+  if(!on)a.onfinish=()=>{if(!updOn)upd.style.visibility="hidden"}}
+$("updGo").onclick=()=>{const f=updAct;toast(false);f&&f()};
+$("updLater").onclick=()=>toast(false);
+if(onSite&&"serviceWorker" in navigator){try{
+  const hadController=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(!hadController||reloading)return;
+    toast(true,"Có bản mới của Art History.","Tải lại",()=>{reloading=true;location.reload()})});
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const check=()=>{try{reg.update()}catch(_){}};
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+    setInterval(check,30*60*1000);
+  }).catch(()=>{});
+}catch(_){}}
+if(onSite&&standalone&&isIOS){
+  let seen=null;try{seen=localStorage.getItem("ah-icon")}catch(_){}
+  if(!seen){try{localStorage.setItem("ah-icon",ICON)}catch(_){}}
+  else if(seen!==ICON){
+    let snooze=0;try{snooze=+localStorage.getItem("ah-icon-snooze")||0}catch(_){}
+    if(Date.now()>snooze)setTimeout(()=>toast(true,"Art History có icon mới. Gỡ app rồi thêm lại vào màn hình chính để thấy icon mới.","Đã hiểu",()=>{try{localStorage.setItem("ah-icon",ICON)}catch(_){}}),2200);
+    $("updLater").addEventListener("click",()=>{try{localStorage.setItem("ah-icon-snooze",String(Date.now()+3*864e5))}catch(_){}},{once:true});
+  }
+}
 
 addEventListener("resize",measure);
 document.fonts.ready.then(measure);
