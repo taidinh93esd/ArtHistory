@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery hội hoạ · Tai Dinh Art Archive</title>
+<meta name="description" content="Kệ băng VHS gom các website hội hoạ do Tai Dinh tổng hợp: Impressionnisme và Japonisme, mỗi cuốn một website.">
+<meta name="theme-color" content="#E23A2D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery hội hoạ · Tai Dinh Art Archive">
+<meta property="og:description" content="Look back, see ahead. Kệ băng gom các website hội hoạ do Tai Dinh tổng hợp: Japonisme và Impressionnisme.">
+<meta property="og:url" content="https://taidinh93esd.github.io/ArtHistory/">
+<meta property="og:image" content="https://taidinh93esd.github.io/ArtHistory/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gallery hội hoạ · Tai Dinh Art Archive">
+<meta name="twitter:image" content="https://taidinh93esd.github.io/ArtHistory/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,500..800&display=block">
+<style>
+/* VOICE: a quiet film-archive shelf, warm paper and cobalt ink
+   IDEA: a curved shelf of worn VHS tapes, one per art-history website; the shelf grows as new sites are added
+   PICTURE: the arc of spines with the active sleeve turned to face you
+   COLOUR and TYPE: paper #ECE8E0, ink, cobalt; vermilion marks Japonisme; Inter Tight, Newsreader, Noto Sans JP, condensed Roboto Serif
+   LAYOUT: one fixed screen; top bar, poster ground (colour field, A R T letters, painting fragments, punchline), shelf, caption, timeline, footer; detail sheet grows from the sleeve */
+:root{--paper:#ECE8E0;--sheet:#F3F0EA;--ink:#141414;--muted:#6D6A63;--cobalt:#1F3FB0;--verm:#C23A2B;--rule:rgba(20,20,20,.9);
+--ease:cubic-bezier(.2,.8,.2,1);--H:min(47vh,33vw);--cy:41%;
+--sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--cond:"Roboto Serif",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);overflow:hidden;user-select:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (pointer:fine){body,body *{cursor:none!important}}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:1.5px solid var(--cobalt);outline-offset:4px}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:.6;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lbl{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule)}
+#probe{position:fixed;height:var(--H);width:1px;visibility:hidden;pointer-events:none}
+
+/* top bar */
+.top{position:fixed;left:0;right:0;top:0;height:76px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;color:var(--cobalt);z-index:30}
+.brand{display:flex;align-items:center;gap:16px}
+.brand i{width:40px;height:1px;background:currentColor}
+.nav{display:flex;align-items:center;gap:34px}
+.burger{width:26px;height:12px;position:relative}
+.burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;top:0;transition:transform .45s var(--ease)}
+.burger::after{top:auto;bottom:0}
+.menu-open .burger::before{transform:translateY(5.25px) rotate(45deg)}
+.menu-open .burger::after{transform:translateY(-5.25px) rotate(-45deg)}
+.panel{position:fixed;z-index:35;top:76px;right:36px;width:min(360px,calc(100vw - 32px));background:var(--sheet);border:1px solid var(--rule);padding:22px;display:grid;gap:20px;clip-path:inset(0 0 100% 0);visibility:hidden}
+.panel a.col{display:grid;gap:8px;color:var(--ink)}
+.panel .lbl{color:var(--cobalt)}
+.panel .lbl.v{color:var(--verm)}
+.panel strong{font:600 19px/1.15 var(--sans);letter-spacing:-.01em;color:var(--cobalt)}
+.panel p{margin:0;font:400 15px/1.45 var(--serif);color:var(--muted)}
+.panel .alt{font:500 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid currentColor;justify-self:start;padding-bottom:3px}
+
+/* MNG-style poster ground: flat colour field per website, giant black letters interleaved with painting fragments */
+#fields,#frags{position:fixed;inset:0;pointer-events:none}
+#fields{z-index:0}#frags{z-index:2}
+.fld{position:absolute;inset:0;background:var(--f)}
+.frag{position:absolute;background-size:cover;background-repeat:no-repeat}
+.frag.l{left:0;top:9vh;width:min(26vw,400px);height:44vh}
+.frag.r{right:0;top:92px;width:min(22vw,340px);height:calc(47vh - 92px)}
+.big{position:fixed;font:600 30vh/.74 "Inter Tight",system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink);pointer-events:none;user-select:none}
+.big.a{z-index:3;right:8vw;top:13vh}
+.big.r{z-index:1;right:-.8vw;top:39vh}
+.big.t{z-index:3;right:10vw;top:63vh}
+.punch{position:fixed;z-index:4;left:3vw;top:56vh;width:min(26vw,380px);color:var(--ink);pointer-events:none}
+.punch .pl{margin:0;font:italic 400 clamp(34px,3.6vw,60px)/.98 var(--serif);letter-spacing:-.01em}
+.punch .pl span{display:block}
+.punch .ps{margin:14px 0 0;font:400 clamp(15px,1.25vw,19px)/1.3 var(--serif);max-width:24ch}
+.top,.cap,.arrow,.tl,.foot,.play{--cobalt:#141414}
+
+/* floor shadow + shelf */
+.floor{position:fixed;z-index:5;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translate(-50%,-50%);
+background:radial-gradient(50% 50% at 50% 40%,rgba(40,32,20,.30),rgba(40,32,20,.10) 55%,transparent 72%);pointer-events:none}
+.shelf{position:fixed;z-index:10;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;perspective-origin:50% 50%;touch-action:pan-y}
+.stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tape{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+
+/* spine */
+.sp{background:linear-gradient(90deg,rgba(60,40,20,.16),transparent 14%,transparent 82%,rgba(60,40,20,.2)),linear-gradient(#E9E1CF,#DDD3BD);
+display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1) calc(var(--ws)*.1) calc(var(--ws)*.14);gap:calc(var(--ws)*.09);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(40,30,15,.18)}
+.sp .th{width:100%;aspect-ratio:1/1.15;background-size:cover;border:1px solid rgba(20,20,20,.55);filter:saturate(.85) contrast(1.05)}
+.sp .bd{width:100%;height:calc(var(--ws)*.06);background:var(--c)}
+.sp .st{flex:1;writing-mode:vertical-rl;font:700 calc(var(--ws)*.3)/1 var(--cond);font-variation-settings:"wdth" 55;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.sp .sa{writing-mode:vertical-rl;font:600 calc(var(--ws)*.13)/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.sp .vh{font:700 calc(var(--ws)*.13)/1 var(--sans);letter-spacing:.06em;border:1px solid currentColor;padding:calc(var(--ws)*.05) calc(var(--ws)*.06)}
+
+/* cover sleeve */
+.cv{background:linear-gradient(160deg,#F1EBDD,#E4DAC4);color:var(--ink);display:flex;flex-direction:column;padding:calc(var(--d)*.06);gap:calc(var(--d)*.035);box-shadow:0 34px 60px -30px rgba(20,16,10,.6),inset 0 0 0 1px rgba(40,30,15,.2)}
+.cv .ct{display:flex;justify-content:space-between;align-items:center;font:600 calc(var(--d)*.032)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.cv .ct b{font-weight:500;color:var(--c);letter-spacing:.05em}
+.cv h3{margin:0;font:800 calc(var(--d)*var(--fs,.13))/.92 var(--cond);font-variation-settings:"wdth" 50;overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:-.005em;color:var(--c);text-wrap:balance}
+.cv .pic{flex:1;background-size:cover;border:1px solid rgba(20,20,20,.7);position:relative}
+.cv .pic::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(236,232,224,.08),rgba(31,63,176,.08));mix-blend-mode:multiply}
+.cv .cb{display:flex;justify-content:space-between;align-items:flex-end;font:600 calc(var(--d)*.034)/1.35 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.cv .cb .vh{font:800 calc(var(--d)*.05)/1 var(--sans);letter-spacing:.04em;border:1.5px solid currentColor;padding:calc(var(--d)*.012) calc(var(--d)*.02)}
+
+/* play ring */
+.play{position:fixed;z-index:20;width:42px;height:42px;border-radius:50%;border:1px solid var(--cobalt);background:rgba(236,232,224,.8);display:grid;place-items:center;transform:scale(0)}
+.play svg{width:12px;height:12px;margin-left:2px}
+
+/* caption */
+.cap{position:fixed;z-index:15;left:50%;transform:translateX(-50%);top:calc(var(--cy) + var(--H)/2 + 4.2vh);display:grid;justify-items:center;gap:10px;width:min(80vw,640px);text-align:center;pointer-events:none}
+.cm{display:grid;overflow:hidden;width:100%}
+.cm>span{grid-area:1/1;display:block}
+.c-title{font:600 clamp(28px,3.4vw,46px)/1.08 var(--sans);letter-spacing:-.015em;color:var(--cobalt);padding-bottom:.06em}
+.c-sub{color:var(--cobalt);font-size:9.5px;letter-spacing:.24em}
+.c-rule{width:18px;height:1px;background:var(--cobalt)}
+.c-year{font:500 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.arrow{position:fixed;z-index:16;width:44px;height:44px;display:grid;place-items:center;color:var(--cobalt);transform:translate(-50%,-50%)}
+.arrow svg{width:24px;height:12px;overflow:visible}
+
+/* timeline */
+.tl{position:fixed;z-index:15;left:36px;right:36px;bottom:64px;height:40px;color:var(--cobalt)}
+.tl .ln{position:absolute;left:0;right:0;top:12px;height:1px;background:currentColor;opacity:.75}
+.tk{position:absolute;top:12px;width:1px;background:currentColor;transform:translateX(-50%)}
+.ty{position:absolute;top:28px;font:500 9.5px/1 var(--sans);transform:translateX(-50%)}
+.ty.f{transform:none}.ty.l{transform:translateX(-100%)}
+.dot{position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:var(--cobalt);transform:translate(-50%,-50%)}
+.tl .hit{position:absolute;inset:-8px 0 0;width:100%}
+
+.foot{position:fixed;z-index:15;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;color:var(--cobalt)}
+.foot span{display:flex;gap:14px}
+
+/* cursor */
+.cur{position:fixed;z-index:100;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;display:none}
+@media (pointer:fine){.cur{display:block}}
+.cur .ring{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s var(--ease),background-color .4s,border-color .4s}
+.cur .dt{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);transition:transform .4s var(--ease),background-color .4s}
+.cur .cl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font:600 10px/1.25 var(--sans);letter-spacing:.12em;transform:scale(0);transition:transform .45s var(--ease)}
+.cur.open .ring{transform:scale(1.75);background:var(--ink);border-color:var(--ink)}
+.cur.open .dt{transform:scale(0)}
+.cur.open .cl{transform:scale(1)}
+.cur.spine .ring{transform:scale(.72)}
+.cur.btn .ring{transform:scale(.55)}
+.cur.btn .dt{transform:scale(0)}
+.cur.light .ring{border-color:var(--cobalt)}.cur.light .dt{background:var(--cobalt)}
+
+/* detail sheet */
+.detail{position:fixed;inset:0;z-index:60;background:var(--sheet);display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:110px 6vw 56px 7vw;overflow:hidden}
+.detail.on{display:grid}
+.d-close{position:absolute;left:36px;top:28px;color:var(--ink)}
+.d-brand{position:absolute;right:36px;top:32px;display:flex;align-items:center;gap:16px;color:var(--cobalt)}
+.d-brand i{width:40px;height:1px;background:currentColor}
+.d-left{align-self:center;max-width:520px;display:grid;gap:18px}
+.m{overflow:hidden}.m>*{display:block}
+.d-sub{color:var(--c,var(--cobalt))}
+.d-title{margin:0;font:600 clamp(38px,4.2vw,66px)/1 var(--sans);letter-spacing:-.03em;color:var(--cobalt);text-wrap:balance;padding-bottom:.08em}
+.d-meta{color:var(--muted);font:500 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.d-orig{font:italic 400 17px/1.4 var(--serif);color:var(--ink)}
+.d-syn{font:400 17px/1.5 var(--serif);max-width:42ch;margin:0}
+.d-cred{font:italic 400 15px/1.45 var(--serif);color:var(--muted);margin:0;max-width:46ch}
+.d-acts{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.d-btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 18px;border:1px solid var(--cobalt);color:var(--cobalt)}
+.d-btn svg{width:18px;height:10px}
+.d-alt{color:var(--muted);border-bottom:1px solid currentColor;padding-bottom:3px}
+.d-right{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:16px;min-height:0;height:100%}
+.pbox{display:grid;place-items:center;min-height:0}
+.pcap{display:grid;gap:6px;text-align:center}
+.m2{overflow:hidden}.m2>span{display:block}
+.p-t{font:600 18px/1.25 var(--sans);color:var(--cobalt);letter-spacing:-.01em}
+.p-m{font:500 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pnav{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--cobalt)}
+.pa{width:44px;height:44px;display:grid;place-items:center;flex:none}.pa svg{width:24px;height:12px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:none}
+.tb{flex:none;width:46px;height:46px;background-size:cover;background-position:center;border:1px solid rgba(20,20,20,.35);transition:transform .4s var(--ease)}
+.tb[aria-current=true]{outline:1.5px solid var(--c,var(--cobalt));outline-offset:2px;transform:translateY(-3px)}
+.p-c{color:var(--muted);min-width:44px;text-align:right}
+.tl .span{position:absolute;top:10px;height:5px;background:var(--cobalt);transform-origin:left;transition:left .6s var(--ease),width .6s var(--ease),transform .6s var(--ease)}
+#poster{display:block}
+@media (max-width:767px){
+:root{--H:min(68vw,40svh);--cy:43%}
+.top{height:60px;padding:0 16px}.nav a{display:none}.brand{gap:10px}.brand i{width:22px}
+.panel{top:60px;right:16px}
+.big{font-size:19vh}.big.a{top:8.5vh;right:5vw}.big.r,.big.t,.frag.l{display:none}
+.frag.r{top:68px;width:40vw;height:24vh}
+.punch{left:16px;top:74px;width:50vw}.punch .pl{font-size:28px}.punch .ps{font-size:13px;margin-top:6px}
+.c-title{font-size:27px}
+.arrow{top:auto!important;bottom:118px;transform:none}
+.arrow.prev{left:8px!important}.arrow.next{left:auto!important;right:8px}
+.tl{left:16px;right:16px;bottom:54px}.ty.odd{display:none}
+.foot{left:16px;right:16px}.foot .opt{display:none}
+.detail{display:none;grid-template-columns:minmax(0,1fr);padding:72px 22px 40px;overflow-y:auto;gap:28px;align-content:start}
+.detail.on{display:grid}
+.d-right{order:-1;height:auto;min-height:auto;grid-template-rows:auto auto auto}.detail.on{grid-auto-rows:max-content}.pbox{height:44svh}.pnav{gap:4px}.p-c{display:none}
+.d-title{font-size:40px}
+.d-close{left:16px;top:18px}.d-brand{display:none}
+}
+</style>
+</head>
+<body>
+<div id="probe"></div>
+<div class="grain"></div>
+
+<header class="top">
+  <a class="brand lbl" href="#" id="home"><span>Tai Dinh</span><i></i><span>Art Archive</span></a>
+  <nav class="nav">
+    <a class="lbl" href="https://taidinh93esd.github.io/Impressionnisme/" target="_blank" rel="noopener">Impressionnisme</a>
+    <a class="lbl" href="https://taidinh93esd.github.io/Japonisme/" target="_blank" rel="noopener">Japonisme</a>
+    <button class="burger" id="burger" aria-label="Danh sách bộ sưu tập" aria-expanded="false"></button>
+  </nav>
+</header>
+<div class="panel" id="panel" aria-hidden="true">
+  <div class="lbl">Bộ sưu tập · コレクション</div>
+  <a class="col" href="https://taidinh93esd.github.io/Impressionnisme/" target="_blank" rel="noopener">
+    <span class="lbl">印象派 · 8 tác phẩm tiêu biểu</span>
+    <strong>Impressionnisme: Huyền thoại và sự thật</strong>
+    <p>Một nhóm bạn trường vẽ, tám kỳ triển lãm tự tổ chức và một lời chế giễu được giữ lại.</p>
+  </a>
+  <a class="alt" href="https://claude.ai/artifact/5SYsBnG9DQAf6JfS6FFgXt" target="_blank" rel="noopener">Bản trên Claude</a>
+  <a class="col" href="https://taidinh93esd.github.io/Japonisme/" target="_blank" rel="noopener">
+    <span class="lbl v">ジャポニスム · 8 tác phẩm tiêu biểu</span>
+    <strong>Japonisme: Tiền đề của nghệ thuật hiện đại phương Tây</strong>
+    <p>Từ những tờ tranh in bọc gốm sứ đến nguồn cảm hứng cho Monet, Van Gogh hay Degas.</p>
+  </a>
+  <a class="alt" href="https://claude.ai/artifact/TnDmgUP5dqVnaznXr2erS9" target="_blank" rel="noopener">Bản trên Claude</a>
+</div>
+
+<div id="fields" aria-hidden="true"></div>
+<div class="big a" aria-hidden="true">A</div>
+<div id="frags" aria-hidden="true"></div>
+<div class="big r" aria-hidden="true">R</div>
+<div class="big t" aria-hidden="true">T</div>
+<div class="punch"><p class="pl"><span>Look back,</span><span>see ahead.</span></p><p class="ps">Art frames the past so we can read what comes next.</p></div>
+<div class="floor"></div>
+
+<section class="shelf" id="shelf" aria-label="Kệ website hội hoạ"><div class="stage" id="stage"></div></section>
+
+<button class="play" id="play" aria-label="Mở bộ sưu tập"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="#141414"/></svg></button>
+
+<div class="cap" id="cap">
+  <div class="cm" id="cTitle"></div>
+  <div class="cm" id="cSub"></div>
+  <div class="c-rule"></div>
+  <div class="cm" id="cYear"></div>
+</div>
+<button class="arrow prev" id="prev" aria-label="Website trước"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<button class="arrow next" id="next" aria-label="Website sau"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+
+<div class="tl" id="tl"><div class="ln"></div><div id="ticks"></div><div class="span" id="span"></div><div class="dot" id="dot"></div><button class="hit" id="hit" aria-label="Dòng thời gian"></button></div>
+
+<footer class="foot">
+  <div class="lbl">© Tai Dinh. Tổng hợp để học.</div>
+  <span class="lbl"><span class="opt">2 website · 16 tác phẩm</span><a href="https://taidinh93esd.github.io/Impressionnisme/" target="_blank" rel="noopener">IM</a>/<a href="https://taidinh93esd.github.io/Japonisme/" target="_blank" rel="noopener">JP</a></span>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button class="d-close lbl box" id="close">Đóng / 閉じる</button>
+  <div class="d-brand lbl"><span>Tai Dinh</span><i></i><span>Art Archive</span></div>
+  <div class="d-left">
+    <div class="m"><span class="d-sub lbl" id="dSub"></span></div>
+    <div class="m"><h2 class="d-title" id="dTitle"></h2></div>
+    <div class="m"><span class="d-orig" id="dOrig"></span></div>
+    <div class="m"><span class="d-meta" id="dMeta"></span></div>
+    <div class="m"><p class="d-syn" id="dSyn"></p></div>
+    <div class="m"><p class="d-cred" id="dCred"></p></div>
+    <div class="m"><div class="d-acts"><a class="d-btn lbl" id="dLink" target="_blank" rel="noopener"><span id="dLinkTx">Mở website / サイトを開く</span><svg viewBox="0 0 18 10"><path d="M13 1l4 4-4 4M17 5H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a class="d-alt lbl" id="dAlt" target="_blank" rel="noopener">Bản trên Claude</a></div></div>
+  </div>
+  <div class="d-right" id="dRight">
+    <div class="pbox" id="pbox"><svg id="poster" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs>
+        <filter id="ink" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1600" height="1600"><feTurbulence type="fractalNoise" baseFrequency=".0052" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="250" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="inkm" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1600" height="1600"><g id="blots" filter="url(#ink)" fill="#fff"></g></mask>
+      </defs>
+      <image id="pimg" x="0" y="0" width="1000" height="1000" preserveAspectRatio="none" mask="url(#inkm)"/>
+    </svg></div>
+    <div class="pcap"><div class="m2"><span class="p-t" id="pTitle"></span></div><div class="m2"><span class="p-m" id="pMeta"></span></div></div>
+    <div class="pnav"><button class="pa" id="pPrev" aria-label="Tranh trước"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="thumbs" id="thumbs"></div><button class="pa" id="pNext" aria-label="Tranh sau"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><span class="lbl p-c" id="pCount"></span></div>
+  </div>
+</div>
+
+<div class="cur" id="cur"><div class="ring"></div><div class="dt"></div><div class="cl">XEM<br>開く</div></div>
+
+<script>
+{
+const BOOKS={
+ jp:{name:"Japonisme",sub:"Tiền đề của nghệ thuật hiện đại phương Tây",jp:"ジャポニスム",c:"#C23A2B",cover:"hokusai-wave",pos:"28% 50%",field:"#E23A2D",fl:["hokusai-wave","20% 35%"],fr:["lautrec-divan","62% 22%"],
+  url:"https://taidinh93esd.github.io/Japonisme/",alt:"https://claude.ai/artifact/TnDmgUP5dqVnaznXr2erS9",
+  syn:"Từ những tờ tranh in bọc gốm sứ đến nguồn cảm hứng cho Monet, Van Gogh hay Degas: Japonisme đã đổi cách phương Tây nhìn thế giới.",
+  works:[
+   {img:"hokusai-wave",t:"Sóng lớn ngoài khơi Kanagawa",a:"Katsushika Hokusai",y:"khoảng 1831",yr:1831,m:"Tranh khắc gỗ"},
+   {img:"hiro-ohashi",t:"Mưa rào trên cầu Ōhashi ở Atake",a:"Utagawa Hiroshige",y:"1857",yr:1857,m:"Tranh khắc gỗ"},
+   {img:"whistler-nocturne",t:"Nocturne: Xanh và vàng, cầu Battersea cũ",a:"James McNeill Whistler",y:"khoảng 1872–75",yr:1873,m:"Sơn dầu"},
+   {img:"monet-japonaise",t:"La Japonaise",a:"Claude Monet",y:"1876",yr:1876,m:"Sơn dầu · Museum of Fine Arts, Boston"},
+   {img:"vg-plum",t:"Vườn mận nở hoa (theo Hiroshige)",a:"Vincent van Gogh",y:"1887",yr:1887,m:"Sơn dầu · Van Gogh Museum"},
+   {img:"vg-tanguy",t:"Chân dung Père Tanguy",a:"Vincent van Gogh",y:"1887",yr:1887,m:"Sơn dầu"},
+   {img:"cassatt-letter",t:"Lá thư",a:"Mary Cassatt",y:"1890–91",yr:1890,m:"Tranh in"},
+   {img:"lautrec-divan",t:"Divan Japonais",a:"Henri de Toulouse-Lautrec",y:"1893",yr:1893,m:"Áp phích in thạch bản"}]},
+ im:{name:"Impressionnisme",sub:"Huyền thoại và sự thật",jp:"印象派",c:"#1F3FB0",cover:"monet-impression",pos:"60% 50%",field:"#5DB774",fl:["renoir-moulin","42% 55%"],fr:["morisot-berceau","30% 40%"],
+  url:"https://taidinh93esd.github.io/Impressionnisme/",alt:"https://claude.ai/artifact/5SYsBnG9DQAf6JfS6FFgXt",
+  syn:"Ấn tượng không phải một trường phái đồng phục mà là một nhóm bạn trường vẽ, tám kỳ triển lãm tự tổ chức và một lời chế giễu được giữ lại.",
+  works:[
+   {img:"monet-impression",t:"Impression, soleil levant",a:"Claude Monet",y:"1872",yr:1872,m:"Sơn dầu · Musée Marmottan"},
+   {img:"morisot-berceau",t:"Le Berceau",a:"Berthe Morisot",y:"1872",yr:1872,m:"Sơn dầu · Musée d'Orsay"},
+   {img:"pissarro-gelee",t:"Gelée blanche",a:"Camille Pissarro",y:"1873",yr:1873,m:"Sơn dầu · Musée d'Orsay"},
+   {img:"degas-absinthe",t:"Dans un café (L'Absinthe)",a:"Edgar Degas",y:"1875–1876",yr:1876,m:"Sơn dầu · Musée d'Orsay"},
+   {img:"renoir-moulin",t:"Bal du moulin de la Galette",a:"Pierre-Auguste Renoir",y:"1876",yr:1876,m:"Sơn dầu · Musée d'Orsay"},
+   {img:"monet-saintlazare",t:"La Gare Saint-Lazare",a:"Claude Monet",y:"1877",yr:1877,m:"Sơn dầu · Musée d'Orsay"},
+   {img:"caillebotte-rain",t:"Phố Paris, ngày mưa",a:"Gustave Caillebotte",y:"1877",yr:1877,m:"Sơn dầu · Art Institute of Chicago"},
+   {img:"renoir-canotiers",t:"Le Déjeuner des canotiers",a:"Pierre-Auguste Renoir",y:"1881",yr:1881,m:"Sơn dầu · Phillips Collection"}]}
+};
+for(const b of Object.values(BOOKS)){const ys=b.works.map(w=>w.yr);b.y0=Math.min(...ys);b.y1=Math.max(...ys)}
+/* shelf: one tape per website, in this order. Add a new website to BOOKS and its id here. */
+const SLOTS=["jp","im"];
+const N=SLOTS.length,START=N-1,Y0=1825,Y1=1900,P=1400;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const src=n=>"img/"+n+".jpg";
+const DIM={};
+for(const b of Object.values(BOOKS))b.works.forEach(w=>{const im=new Image();im.onload=()=>{DIM[w.img]=[im.naturalWidth,im.naturalHeight]};im.src=src(w.img)});
+const bookAt=k=>BOOKS[SLOTS[Math.max(0,Math.min(N-1,k))]];
+const clampT=(x,o=0)=>Math.max(-o,Math.min(N-1+o,x));
+
+/* build tapes */
+const stage=$("stage"),tapes=[];
+SLOTS.forEach((id,i)=>{
+  const b=id&&BOOKS[id],el=document.createElement("div");
+  el.className="tape";
+  if(b){el.style.setProperty("--c",b.c);
+    el.innerHTML=`<div class="face sp"><i class="th" style="background-image:url(${src(b.cover)});background-position:${b.pos}"></i><b class="bd"></b><span class="st">${esc(b.name)}</span><span class="sa">Tai Dinh</span><span class="vh">VHS</span></div>`+
+     `<div class="face cv"><div class="ct"><span>Tai Dinh Archive</span><b>${b.jp}</b></div><h3 style="--fs:${b.name.length>10?.085:.13}">${esc(b.name)}</h3><div class="pic" style="background-image:url(${src(b.cover)});background-position:${b.pos}"></div><div class="cb"><span>${b.works.length} tác phẩm<br>${b.y0}–${b.y1}</span><span class="vh">VHS</span></div></div>`;
+  }
+  stage.appendChild(el);
+  tapes.push({el,sp:el.children[0],cv:el.children[1],v:i,i,real:!!b,lift:0,hover:false});
+});
+
+let H,ws,d,gap,U,W,XS=[],cyPx;
+function measure(){
+  H=$("probe").offsetHeight;W=innerWidth;
+  ws=H*142/840;d=H*474/900;gap=H*.035;U=H*(W<768?1.05:1.3);
+  XS=[0];let acc=0;for(let u=0;u<=3*U;u+=2){acc+=2/(1+(u/U)**1.6);XS.push(acc)}
+  stage.style.setProperty("--ws",ws+"px");stage.style.setProperty("--d",d+"px");
+  for(const t of tapes){
+    Object.assign(t.sp.style,{width:ws+"px",height:H+"px",left:-ws/2+"px",top:-H/2+"px",transform:`translateZ(${d/2}px)`});
+    Object.assign(t.cv.style,{width:d+"px",height:H+"px",left:-d/2+"px",top:-H/2+"px",transform:`rotateY(90deg) translateZ(${ws/2}px)`});
+  }
+  document.querySelector(".floor").style.width=Math.min(W*.96,H*3.6,d+2*(N-1)*(ws+gap)+H*1.1)+"px";
+  const r=$("shelf").getBoundingClientRect();cyPx=r.top+r.height/2;
+  const off=Math.min(W*.19,250);
+  if(W>=768){$("prev").style.left=(W/2-off)+"px";$("next").style.left=(W/2+off)+"px";
+    const tr=$("cTitle").getBoundingClientRect();$("prev").style.top=$("next").style.top=(tr.top+tr.height/2)+"px"}
+  buildTicks();fitPoster();
+}
+const sstep=x=>x*x*(3-2*x);
+const rel=(v,s)=>v-s;
+const B=r=>Math.abs(r)<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5;
+const Fu=r=>r*(ws+gap)+(d-ws+1.4*gap)*B(r);
+const scl=u=>1/(1+(Math.abs(u)/U)**1.6);
+const xsc=u=>{const a=Math.abs(u)/2,i=Math.min(XS.length-2,Math.floor(a)),f=Math.min(1,a-i);return Math.sign(u)*(XS[i]+(XS[i+1]-XS[i])*f)};
+
+/* state */
+let s=START,T=s,dragging=false,detailOpen=false,active=-1,tiltX=0,tiltY=0,mx=innerWidth/2,my=innerHeight/2,last=performance.now(),inkT0=-1,inkDelay=520,menuOpen=false;
+let dotYear=BOOKS.im.y0;
+const activeBook=()=>bookAt(active);
+const nextReal=dir=>(((Math.round(T)+dir)%N)+N)%N;
+const goSlot=i=>{T=i};
+
+/* caption */
+function swapCap(i,dir){
+  const b=bookAt(i);
+  const sets=b?[[$("cTitle"),"c-title",esc(b.name)],[$("cSub"),"c-sub lbl",esc(b.sub)+" / "+b.jp],[$("cYear"),"c-year",b.works.length+" tác phẩm tiêu biểu — "+b.y0+"–"+b.y1]]
+   :[];
+  for(const [box,cls,html] of sets){
+    const old=[...box.children],n=document.createElement("span");n.className=cls;n.innerHTML=html;box.appendChild(n);
+    if(RM||!dir){old.forEach(o=>o.remove());continue}
+    n.animate([{transform:`translateY(${dir*105}%)`},{transform:"translateY(0)"}],{duration:650,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+    old.forEach(o=>{const cur=getComputedStyle(o).transform;o.getAnimations().forEach(a=>a.cancel());
+      o.animate([{transform:cur==="none"?"translateY(0)":cur},{transform:`translateY(${-dir*105}%)`}],{duration:650,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"}).onfinish=()=>o.remove()});
+  }
+  setScene(i,dir);
+  const sp=$("span");
+  if(b){sp.style.left=((b.y0-Y0)/(Y1-Y0)*100)+"%";sp.style.width=((b.y1-b.y0)/(Y1-Y0)*100)+"%";sp.style.transform="scaleX(1)"}
+  else sp.style.transform="scaleX(0)";
+}
+
+/* poster ground: colour field and fragments wipe in with the active website */
+const FLD={},FRG={};let zc=1,sceneId=null;
+for(const id of SLOTS){const b=BOOKS[id];
+  const f=document.createElement("div");f.className="fld";f.style.setProperty("--f",b.field);$("fields").appendChild(f);
+  const g=document.createElement("div");g.style.cssText="position:absolute;inset:0";
+  g.innerHTML=`<i class="frag l" style="background-image:url(${src(b.fl[0])});background-position:${b.fl[1]}"></i><i class="frag r" style="background-image:url(${src(b.fr[0])});background-position:${b.fr[1]}"></i>`;
+  $("frags").appendChild(g);FLD[id]=f;FRG[id]=g;f.style.clipPath=g.style.clipPath="inset(0 0 0 100%)"}
+function setScene(i,dir){
+  const id=SLOTS[Math.max(0,Math.min(N-1,i))];if(id===sceneId)return;sceneId=id;zc++;
+  const from=dir<0?"inset(0 100% 0 0)":"inset(0 0 0 100%)";
+  for(const el of [FLD[id],FRG[id]]){el.style.zIndex=zc;el.getAnimations().forEach(a=>a.cancel());
+    if(RM||!dir){el.style.clipPath="inset(0 0 0 0)";continue}
+    el.style.clipPath="inset(0 0 0 0)";
+    el.animate([{clipPath:from},{clipPath:"inset(0 0 0 0)"}],{duration:900,easing:"cubic-bezier(.76,0,.18,1)"});}
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",BOOKS[id].field);
+}
+
+/* timeline */
+function buildTicks(){
+  const box=$("ticks");let h="";
+  for(let y=Y0;y<=Y1;y++){const p=(y-Y0)/(Y1-Y0)*100,maj=y%5===0;
+    h+=`<i class="tk" style="left:${p}%;height:${maj?13:7}px;opacity:${maj?.75:.4}"></i>`;
+    if(maj){const k=(y-Y0)/5;h+=`<span class="ty${y===Y0?" f":y===Y1?" l":""}${k%2?" odd":""}" style="left:${p}%">${y}</span>`}}
+  box.innerHTML=h;
+}
+
+/* loop */
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  const k=dragging?18:5.2;
+  s+=RM&&!dragging?(T-s):(T-s)*(1-Math.exp(-k*dt));
+  const a=Math.max(0,Math.min(N-1,Math.round(s)));
+  if(a!==active){const dir=active<0?0:Math.sign(T-s)||1;active=a;swapCap(a,dir)}
+  const settled=Math.abs(T-s)<.3,isReal=!!activeBook();
+  const onCover=!detailOpen&&settled&&Math.abs(mx-W/2)<.55*d&&Math.abs(my-cyPx)<.55*H;
+  const tY=onCover?(mx-W/2)/(.55*d)*8:(mx-W/2)/W*4,tX=onCover?-(my-cyPx)/(H/2)*5:0,e7=1-Math.exp(-7*dt);
+  tiltY+=(tY-tiltY)*e7;tiltX+=(tX-tiltX)*e7;
+  for(const t of tapes){
+    const r=rel(t.v,s),o=sstep(Math.max(0,1-Math.abs(r))),u=Fu(r);
+    if(Math.abs(u)>U*1.95){if(t.el.style.display!=="none")t.el.style.display="none";continue}
+    if(t.el.style.display==="none")t.el.style.display="";
+    const lt=t.hover&&Math.abs(r)>.5?1:0;t.lift=RM?lt:t.lift+(lt-t.lift)*(1-Math.exp(-12*dt));
+    const sc=scl(u),kk=1/sc,z=P*(1-kk)+o*H*.1,x=xsc(u)*kk,y=(H*.5*(1-sc)*.42+o*H*.012-t.lift*H*.05)*kk;
+    const ry=Math.sign(u)*Math.min(1,Math.abs(u)/U)*26*(1-o)-90*o+tiltY*o,rx=tiltX*o;
+    t.el.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+    t.el.style.zIndex=Math.round(3000+z);
+    t.sp.style.setProperty("--shade",Math.min(.6,o*.55+(1-sc)*.32).toFixed(3));
+    t.cv.style.setProperty("--shade",((1-o)*.82).toFixed(3));
+  }
+  /* timeline dot rides to the start of the active book's period */
+  const ab=activeBook();
+  if(ab){const ty=ab.y0;dotYear=Math.abs(ty-dotYear)>6||RM?ty:dotYear+(ty-dotYear)*(1-Math.exp(-14*dt))}
+  $("dot").style.left=((dotYear-Y0)/(Y1-Y0)*100)+"%";
+  /* play ring */
+  const m=P/(P-H*.1),pv=detailOpen||!isReal?0:sstep(Math.max(0,1-Math.abs(T-s)*3));
+  const pl=$("play");pl.style.left=(W/2-d*m/2-6)+"px";pl.style.top=(cyPx+.36*H*m-21)+"px";pl.style.transform=`scale(${pv.toFixed(3)})`;
+  pl.style.pointerEvents=pv>.5?"auto":"none";
+  /* cursor */
+  cx+=(mx-cx)*(1-Math.exp(-16*dt));cy+=(my-cy)*(1-Math.exp(-16*dt));
+  cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;
+  cur.classList.toggle("open",onCover&&isReal&&!overBtn);
+  /* ink */
+  if(inkT0>=0){const el=now-inkT0;let done=true;
+    blots.forEach((c,i)=>{const p=Math.max(0,Math.min(1,(el-inkDelay-BL[i][2])/1250));if(p<1)done=false;c.setAttribute("r",(1-(1-p)**3)*720*SX)});
+    if(done)inkT0=-1}
+  requestAnimationFrame(frame);
+}
+
+/* cursor */
+const cur=$("cur");let cx=mx,cy=my,overBtn=false;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;
+  const b=e.target.closest("button,a,.tl"),tp=e.target.closest(".tape");
+  overBtn=!!b;cur.classList.toggle("btn",overBtn);cur.classList.toggle("spine",!overBtn&&!!tp&&!detailOpen);
+  cur.classList.toggle("light",detailOpen);
+  if(dragging){const dx=e.clientX-dx0;if(Math.abs(dx)>5)moved=true;if(moved)T=clampT(T0-dx/(ws+gap),.4)}
+},{passive:true});
+
+/* hover lift + click */
+tapes.forEach(t=>{t.el.addEventListener("pointerenter",()=>t.hover=true);t.el.addEventListener("pointerleave",()=>t.hover=false);
+  t.el.addEventListener("click",()=>{if(moved||detailOpen)return;const r=rel(t.v,s);
+    if(Math.abs(r)<.5){if(Math.abs(T-s)<.3)openDetail()}else T=t.i})});
+
+/* drag */
+let dx0=0,T0=0,moved=false;
+$("shelf").addEventListener("click",e=>{if(moved||detailOpen||e.target.closest(".tape"))return;
+  const r=activeCover().getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&Math.abs(T-s)<.3)openDetail()});
+$("shelf").addEventListener("pointerdown",e=>{if(detailOpen)return;dragging=true;moved=false;dx0=e.clientX;T0=T});
+addEventListener("pointerup",()=>{if(!dragging)return;dragging=false;T=clampT(Math.round(T));setTimeout(()=>moved=false,0)});
+addEventListener("pointercancel",()=>{dragging=false;T=clampT(Math.round(T))});
+
+/* wheel */
+let wt=0;
+addEventListener("wheel",e=>{if(detailOpen)return;e.preventDefault();const dl=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  T=clampT(T+dl/(ws+gap)*.5,.4);clearTimeout(wt);wt=setTimeout(()=>T=clampT(Math.round(T)),160)},{passive:false});
+
+/* arrows, keys: step between the websites, wrapping at the ends */
+$("prev").onclick=()=>T=nextReal(-1);$("next").onclick=()=>T=nextReal(1);
+$("play").onclick=()=>openDetail();
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(detailOpen)closeDetail();else if(menuOpen)toggleMenu(false);return}
+  if(detailOpen){if(e.key==="ArrowLeft")showWork(wi-1,-1);else if(e.key==="ArrowRight")showWork(wi+1,1);return}
+  if(e.key==="ArrowLeft")T=nextReal(-1);else if(e.key==="ArrowRight")T=nextReal(1);
+  else if(e.key==="Enter"&&!e.target.closest("button,a"))openDetail()});
+
+/* timeline click: the website whose period is nearest */
+$("hit").addEventListener("click",e=>{const r=$("hit").getBoundingClientRect(),yr=Y0+(e.clientX-r.left)/r.width*(Y1-Y0);
+  let best=-1,bd=1e9;SLOTS.forEach((id,i)=>{if(!id)return;const b=BOOKS[id],dd=yr<b.y0?b.y0-yr:yr>b.y1?yr-b.y1:0;if(dd<bd){bd=dd;best=i}});
+  if(best>=0)goSlot(best)});
+
+/* menu */
+const panel=$("panel");
+function toggleMenu(on){menuOpen=on;document.body.classList.toggle("menu-open",on);$("burger").setAttribute("aria-expanded",on);panel.setAttribute("aria-hidden",!on);
+  if(on)panel.style.visibility="visible";
+  const a=panel.animate([{clipPath:on?"inset(0 0 100% 0)":"inset(0 0 0% 0)"},{clipPath:on?"inset(0 0 0% 0)":"inset(0 0 100% 0)"}],{duration:RM?1:600,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});
+  if(!on)a.onfinish=()=>{if(!menuOpen)panel.style.visibility="hidden"}}
+$("burger").onclick=e=>{e.stopPropagation();toggleMenu(!menuOpen)};
+addEventListener("pointerdown",e=>{if(menuOpen&&!e.target.closest(".panel,#burger"))toggleMenu(false)});
+$("home").onclick=e=>{e.preventDefault();if(detailOpen)closeDetail();goSlot(START)};
+
+/* detail: the website's gallery */
+const detail=$("detail"),poster=$("poster"),pimg=$("pimg"),blotG=$("blots");
+const BL=[[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
+blotG.innerHTML=BL.map(()=>'<circle r="0"/>').join("");const blots=[...blotG.children];
+let SX=1000/474,PH=1000,wi=0,curBook=null;
+function activeCover(){let best=null,bd=9;for(const t of tapes){const r=Math.abs(rel(t.v,s));if(r<bd){bd=r;best=t}}return best.cv}
+function rectInset(r){return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 3px)`}
+function fitPoster(){
+  if(!detailOpen)return;const box=$("pbox").getBoundingClientRect(),ar=PH/1000;
+  let w=box.width,h=w*ar;if(h>box.height){h=box.height;w=h/ar}
+  poster.style.width=w+"px";poster.style.height=h+"px";
+}
+function slideIn(el,txt,dir){
+  el.textContent=txt;if(RM||!dir)return;
+  el.animate([{transform:`translateY(${dir>0?105:-105}%)`},{transform:"translateY(0)"}],{duration:650,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+}
+function showWork(j,dir){
+  const ws_=curBook.works,n=ws_.length;j=((j%n)+n)%n;wi=j;const w=ws_[j];
+  const dm=DIM[w.img]||[1000,1000];PH=1000*dm[1]/dm[0];
+  poster.setAttribute("viewBox",`0 0 1000 ${PH.toFixed(1)}`);pimg.setAttribute("height",PH);pimg.setAttribute("href",src(w.img));
+  SX=Math.max(1000/474,PH/900);
+  blots.forEach((c,i)=>{c.setAttribute("cx",BL[i][0]*1000/474);c.setAttribute("cy",BL[i][1]*PH/900);c.setAttribute("r",0)});
+  inkDelay=dir?0:520;inkT0=performance.now()-(RM?5000:0);
+  slideIn($("pTitle"),w.t,dir);slideIn($("pMeta"),[w.a,w.y,w.m].join(" · "),dir);
+  $("pCount").textContent=(j+1)+" / "+n;
+  [...$("thumbs").children].forEach((t,i)=>t.setAttribute("aria-current",i===j));
+  fitPoster();
+}
+function openDetail(){
+  const b=activeBook();if(detailOpen||!b)return;T=Math.round(T);
+  curBook=b;detailOpen=true;if(menuOpen)toggleMenu(false);
+  detail.style.setProperty("--c",b.c);
+  $("dSub").textContent=b.jp+" · Bộ sưu tập · "+b.works.length+" tác phẩm tiêu biểu";
+  $("dTitle").textContent=b.name;$("dOrig").textContent=b.sub;
+  $("dMeta").textContent=b.y0+"–"+b.y1+" / Tổng hợp bởi Tai Dinh";
+  $("dSyn").textContent=b.syn;
+  $("dCred").textContent="Các bức tranh được chọn từ chính website "+b.name+". Ảnh: Wikimedia Commons, phạm vi công cộng.";
+  $("dLink").href=b.url;$("dLinkTx").textContent="Vào website "+b.name+" / サイトを開く";$("dAlt").href=b.alt;
+  $("thumbs").innerHTML=b.works.map((w,i)=>`<button class="tb" style="background-image:url(${src(w.img)})" aria-label="${esc(w.t)}" data-i="${i}"></button>`).join("");
+  const r=activeCover().getBoundingClientRect();
+  detail.classList.add("on");detail.scrollTop=0;showWork(0,0);
+  detail.animate([{clipPath:rectInset(r)},{clipPath:"inset(0px 0px 0px 0px round 0px)"}],{duration:RM?1:1050,easing:"cubic-bezier(.76,0,.18,1)",fill:"both"});
+  detail.querySelectorAll(".m>*").forEach((el,i)=>el.animate([{transform:"translateY(110%)"},{transform:"translateY(0)"}],{duration:RM?1:900,delay:RM?0:620+i*75,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"}));
+  setTimeout(()=>$("close").focus({preventScroll:true}),RM?0:700);
+}
+$("thumbs").addEventListener("click",e=>{const t=e.target.closest(".tb");if(!t)return;const j=+t.dataset.i;if(j!==wi)showWork(j,j>wi?1:-1)});
+$("pPrev").onclick=()=>showWork(wi-1,-1);$("pNext").onclick=()=>showWork(wi+1,1);
+function closeDetail(){
+  if(!detailOpen)return;const r=activeCover().getBoundingClientRect();
+  detail.getAnimations().forEach(a=>{if(a.effect&&a.effect.target===detail)a.cancel()});
+  const a=detail.animate([{clipPath:"inset(0px 0px 0px 0px round 0px)"},{clipPath:rectInset(r)}],{duration:RM?1:850,easing:"cubic-bezier(.76,0,.18,1)",fill:"both"});
+  a.onfinish=()=>{detail.classList.remove("on");detail.getAnimations({subtree:true}).forEach(x=>x.cancel());detailOpen=false;cur.classList.remove("light")};
+}
+$("close").onclick=closeDetail;
+
+addEventListener("resize",measure);
+document.fonts.ready.then(measure);
+measure();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
