@@ -2,10 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gallery hội hoạ · Tai Dinh Art Archive</title>
 <meta name="description" content="Kệ băng VHS gom các website hội hoạ do Tai Dinh tổng hợp: Impressionnisme và Japonisme, mỗi cuốn một website.">
 <meta name="theme-color" content="#E23A2D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Art History">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gallery hội hoạ · Tai Dinh Art Archive">
 <meta property="og:description" content="Art History by taidinh. Look back, see ahead. Kệ băng gom các website hội hoạ do Tai Dinh tổng hợp: Japonisme và Impressionnisme.">
@@ -42,11 +49,17 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 #probe{position:fixed;height:var(--H);width:1px;visibility:hidden;pointer-events:none}
 
 /* top bar */
-.top{position:fixed;left:0;right:0;top:0;height:76px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;color:var(--cobalt);z-index:30}
+.top{position:fixed;left:0;right:0;top:0;height:calc(76px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(36px,env(safe-area-inset-right,0px)) 0 max(36px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;color:var(--cobalt);z-index:30}
 .brand{display:flex;align-items:center;gap:16px}
 .brand i{width:40px;height:1px;background:currentColor}
 .nav{display:flex;align-items:center;gap:34px}
 .burger{width:26px;height:12px;position:relative}
+.nav .inst{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid currentColor;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.nav .inst[hidden]{display:none}
+.tip{position:fixed;z-index:70;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--rule);padding:18px 18px 16px;display:grid;gap:10px;clip-path:inset(100% 0 0 0);visibility:hidden}
+.tip p{margin:0;font:400 16px/1.45 var(--serif)}
+.tip b{font-weight:600}
+.tip button{justify-self:end;height:36px;padding:0 14px;border:1px solid var(--rule);font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;top:0;transition:transform .45s var(--ease)}
 .burger::after{top:auto;bottom:0}
 .menu-open .burger::before{transform:translateY(5.25px) rotate(45deg)}
@@ -120,7 +133,7 @@ display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1)
 .arrow svg{width:24px;height:12px;overflow:visible}
 
 /* timeline */
-.tl{position:fixed;z-index:15;left:36px;right:36px;bottom:64px;height:40px;color:var(--cobalt)}
+.tl{position:fixed;z-index:15;left:36px;right:36px;bottom:calc(64px + env(safe-area-inset-bottom,0px));height:40px;color:var(--cobalt)}
 .tl .ln{position:absolute;left:0;right:0;top:12px;height:1px;background:currentColor;opacity:.75}
 .tk{position:absolute;top:12px;width:1px;background:currentColor;transform:translateX(-50%)}
 .ty{position:absolute;top:28px;font:500 9.5px/1 var(--sans);transform:translateX(-50%)}
@@ -128,7 +141,7 @@ display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1)
 .dot{position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:var(--cobalt);transform:translate(-50%,-50%)}
 .tl .hit{position:absolute;inset:-8px 0 0;width:100%}
 
-.foot{position:fixed;z-index:15;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;color:var(--cobalt)}
+.foot{position:fixed;z-index:15;left:36px;right:36px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;color:var(--cobalt)}
 .foot span{display:flex;gap:14px}
 
 /* cursor */
@@ -179,21 +192,21 @@ display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1)
 #poster{display:block}
 @media (max-width:767px){
 :root{--H:min(68vw,40svh);--cy:43%}
-.top{height:60px;padding:0 16px}.nav a{display:none}.brand{gap:10px}.brand i{width:22px}
-.panel{top:60px;right:16px}
+.top{height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0}.nav a{display:none}.nav{gap:16px}.brand{gap:10px}.brand i{width:22px}
+.panel{top:calc(60px + env(safe-area-inset-top,0px));right:16px}
 .big{font-size:19vh}.big.a{top:8.5vh;right:5vw}.big.r,.big.t,.frag.l{display:none}
 .frag.r{top:68px;width:40vw;height:24vh}
-.punch{left:16px;top:74px;width:50vw}.punch .pl{font-size:28px}.punch .ps{font-size:13px;margin-top:6px}
+.punch{left:16px;top:74px;width:50vw}.punch .pl{font-size:28px}.punch .ps{display:none}
 .c-title{font-size:27px}
 .arrow{top:auto!important;bottom:118px;transform:none}
 .arrow.prev{left:8px!important}.arrow.next{left:auto!important;right:8px}
-.tl{left:16px;right:16px;bottom:54px}.ty.odd{display:none}
+.tl{left:16px;right:16px;bottom:calc(54px + env(safe-area-inset-bottom,0px))}.ty.odd{display:none}
 .foot{left:16px;right:16px}.foot .opt{display:none}
-.detail{display:none;grid-template-columns:minmax(0,1fr);padding:72px 22px 40px;overflow-y:auto;gap:28px;align-content:start}
+.detail{display:none;grid-template-columns:minmax(0,1fr);padding:calc(72px + env(safe-area-inset-top,0px)) 22px calc(40px + env(safe-area-inset-bottom,0px));overflow-y:auto;gap:28px;align-content:start}
 .detail.on{display:grid}
 .d-right{order:-1;height:auto;min-height:auto;grid-template-rows:auto auto auto}.detail.on{grid-auto-rows:max-content}.pbox{height:44svh}.pnav{gap:4px}.p-c{display:none}
 .d-title{font-size:40px}
-.d-close{left:16px;top:18px}.d-brand{display:none}
+.d-close{left:16px;top:calc(18px + env(safe-area-inset-top,0px))}.d-brand{display:none}
 }
 </style>
 </head>
@@ -206,6 +219,7 @@ display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1)
   <nav class="nav">
     <a class="lbl" href="https://taidinh93esd.github.io/Impressionnisme/" target="_blank" rel="noopener">Impressionnisme</a>
     <a class="lbl" href="https://taidinh93esd.github.io/Japonisme/" target="_blank" rel="noopener">Japonisme</a>
+    <button class="inst" id="inst" hidden>Cài app</button>
     <button class="burger" id="burger" aria-label="Danh sách bộ sưu tập" aria-expanded="false"></button>
   </nav>
 </header>
@@ -278,6 +292,11 @@ display:flex;flex-direction:column;align-items:center;padding:calc(var(--ws)*.1)
   </div>
 </div>
 
+<div class="tip" id="tip" role="dialog" aria-label="Cài app">
+  <span class="lbl">Cài Art History lên iPhone</span>
+  <p>Trong Safari, bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên), rồi chọn <b>Thêm vào MH chính</b>.</p>
+  <button id="tipClose">Đã hiểu</button>
+</div>
 <div class="cur" id="cur"><div class="ring"></div><div class="dt"></div><div class="cl">XEM<br>開く</div></div>
 
 <script>
@@ -557,6 +576,29 @@ function closeDetail(){
   a.onfinish=()=>{detail.classList.remove("on");detail.getAnimations({subtree:true}).forEach(x=>x.cancel());detailOpen=false;cur.classList.remove("light")};
 }
 $("close").onclick=closeDetail;
+
+/* swipe the gallery picture on touch screens */
+let sx0=null;
+$("pbox").addEventListener("pointerdown",e=>{sx0=e.clientX});
+$("pbox").addEventListener("pointerup",e=>{if(sx0===null)return;const dx=e.clientX-sx0;sx0=null;if(Math.abs(dx)>40)showWork(wi+(dx<0?1:-1),dx<0?1:-1)});
+$("pbox").style.touchAction="pan-y";
+
+/* app install: Android/desktop prompt, iOS instructions, offline cache */
+const onSite=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const inst=$("inst"),tip=$("tip");let deferred=null;
+function showTip(on){tip.style.visibility="visible";
+  const a=tip.animate([{clipPath:on?"inset(100% 0 0 0)":"inset(0 0 0 0)"},{clipPath:on?"inset(0 0 0 0)":"inset(100% 0 0 0)"}],{duration:RM?1:500,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});
+  if(!on)a.onfinish=()=>tip.style.visibility="hidden"}
+if(onSite&&!standalone){
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;inst.hidden=false});
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios)inst.hidden=false;
+  inst.onclick=async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null;inst.hidden=true}else showTip(true)};
+  $("tipClose").onclick=()=>showTip(false);
+  addEventListener("appinstalled",()=>{inst.hidden=true});
+}
+if(onSite&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(_){}}
 
 addEventListener("resize",measure);
 document.fonts.ready.then(measure);
