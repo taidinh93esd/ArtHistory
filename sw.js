@@ -1,5 +1,5 @@
 /* Art History app: offline cache. Bump V when files change. */
-const V="ah-v1";
+const V="ah-v2";
 const CORE=["./","index.html","manifest.webmanifest","og.jpg","icon-192.png","icon-512.png","apple-touch-icon.png","img/caillebotte-rain.jpg","img/cassatt-letter.jpg","img/degas-absinthe.jpg","img/hiro-ohashi.jpg","img/hokusai-wave.jpg","img/lautrec-divan.jpg","img/monet-impression.jpg","img/monet-japonaise.jpg","img/monet-saintlazare.jpg","img/morisot-berceau.jpg","img/pissarro-gelee.jpg","img/renoir-canotiers.jpg","img/renoir-moulin.jpg","img/vg-plum.jpg","img/vg-tanguy.jpg","img/whistler-nocturne.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
